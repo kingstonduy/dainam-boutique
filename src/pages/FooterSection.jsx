@@ -51,7 +51,7 @@ const Footer = ({ language }) => {
                             </a>
 
                             <a
-                                href="https://zalo.me/0944698974"
+                                href="https://zalo.me/0812398974"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 text-white hover:text-gray-300 transition-colors"
