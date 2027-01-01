@@ -112,6 +112,7 @@ export default function AreasPage({ language }) {
                         <button
                             key={area.key}
                             onClick={() => {
+                                if (selected.key === area.key) return;
                                 setSelected(area);
                                 setSlide(0);
                             }}
