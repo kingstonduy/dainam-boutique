@@ -94,6 +94,8 @@ const Footer = ({ language }) => {
                                 <Phone className="h-8 w-8 mt-0.5 flex-shrink-0" />
                                 <Paragraph color={TEXT_COLORS.WHITE}>
                                     (+84) 812 398 974
+                                    <br />
+                                    (+84) 918 629 862
                                 </Paragraph>
                             </a>
 
