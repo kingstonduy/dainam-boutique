@@ -57,6 +57,36 @@
 .animate-fade {
     animation: fadeIn 0.3s ease-out;
 }
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroRiseButton {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-rise {
+    animation: heroRise 1s ease-out both;
+}
+
+.hero-rise-btn {
+    animation: heroRiseButton 1s ease 1s both;
+}
 :root {
     --tempi-global-heading1fontfamily: "Roboto", sans-serif;
     --tempi-global-heading1fontsize: 72px;

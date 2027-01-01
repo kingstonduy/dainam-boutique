@@ -30,129 +30,42 @@ export const LOGOS = {
     facebook,
 };
 
+const photo = (file) => `${import.meta.env.BASE_URL}images/${file}.webp`;
+
+const room = (name) => ({
+    thumbnail: photo(`rooms/${name}/thumbnail`),
+    images: [1, 2, 3, 4].map((n) => photo(`rooms/${name}/image${n}`)),
+});
+
+const area = (folder, count) => ({
+    thumbnail: photo(`areas/${folder}/thumbnail`),
+    images: Array.from({ length: count }, (_, i) =>
+        photo(`areas/${folder}/image${i + 1}`)
+    ),
+});
+
+/** Room-strip size. Same frame as the 1024px photo, 320px wide. */
+export function smallImage(url) {
+    return url.replace(/\.webp$/, "-sm.webp");
+}
+
 export const IMAGE_LINKS = {
     rooms: {
-        deluxe: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxe/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxe/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxe/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxe/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxe/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        deluxeTriple: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxeTriple/thumbnail.jpg&w=1024&h=800`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxeTriple/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxeTriple/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxeTriple/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/deluxeTriple/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        executive: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/executive/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/executive/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/executive/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/executive/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/executive/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        signature: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/signature/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/signature/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/signature/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/signature/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/signature/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        suite: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/suite/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/suite/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/suite/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/suite/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/rooms/suite/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
+        deluxe: room("deluxe"),
+        deluxeTriple: room("deluxeTriple"),
+        executive: room("executive"),
+        signature: room("signature"),
+        suite: room("suite"),
     },
     areas: {
-        lobby: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image4.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image5.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image6.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image7.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image8.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image9.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image10.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/lobby/image11.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        public: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/thumbnail.png&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image3.png&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image4.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image5.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image6.png&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image7.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image8.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/public/image9.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        guestLounge: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/guest_lounge/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/guest_lounge/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/guest_lounge/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/guest_lounge/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/guest_lounge/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        restaurant: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image4.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image5.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image6.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image7.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image8.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image9.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/restaurant/image10.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        banquet: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/birthday/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/birthday/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/birthday/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/birthday/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/birthday/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
-        wedding: {
-            thumbnail: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/wedding/thumbnail.jpg&w=1024&h=800&format=webp&v=2`,
-            images: [
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/wedding/image1.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/wedding/image2.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/wedding/image3.jpg&w=1024&h=800&format=webp&v=2`,
-                `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/areas/wedding/image4.jpg&w=1024&h=800&format=webp&v=2`,
-            ],
-        },
+        lobby: area("lobby", 11),
+        public: area("public", 9),
+        guestLounge: area("guest_lounge", 4),
+        restaurant: area("restaurant", 10),
+        banquet: area("birthday", 4),
+        wedding: area("wedding", 4),
     },
-    cover: `https://wsrv.nl/?url=https://raw.githubusercontent.com/kingstonduy/dainam-boutique/master/images/cover.jpg&format=webp&v=2`,
+    cover: photo("cover"),
 };
 
 export const TIME = {

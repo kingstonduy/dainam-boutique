@@ -1,6 +1,5 @@
-import { IMAGE_LINKS, LOGOS } from "@/assets";
+import { IMAGE_LINKS } from "@/assets";
 import { H1, TEXT_COLORS } from "@/components/Text";
-import { motion } from "framer-motion";
 
 const content = {
     explore: "EXPLORE MORE",
@@ -18,12 +17,7 @@ export default function LandingPage({ onExploreClick }) {
             <div className="absolute inset-0 bg-black/40" />
 
             {/* Content */}
-            <motion.div
-                initial={{ y: -80, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="relative text-center space-y-4"
-            >
+            <div className="hero-rise relative text-center space-y-4">
                 <p
                     style={{
                         fontFamily: "Montserrat",
@@ -51,11 +45,8 @@ export default function LandingPage({ onExploreClick }) {
                 </p>
 
                 {/* Button */}
-                <motion.button
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1, duration: 1 }}
-                    className="mt-6 px-6 py-3 cursor-pointer font-semibold rounded-full shadow-lg transition-colors duration-300"
+                <button
+                    className="hero-rise-btn mt-6 px-6 py-3 cursor-pointer font-semibold rounded-full shadow-lg transition-colors duration-300"
                     style={{
                         fontFamily: "Montserrat",
                         fontSize: "11px",
@@ -75,8 +66,8 @@ export default function LandingPage({ onExploreClick }) {
                     onClick={onExploreClick}
                 >
                     <strong>{content.explore}</strong>
-                </motion.button>
-            </motion.div>
+                </button>
+            </div>
         </div>
     );
 }

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { ROOMS_INFO } from "@/assets";
+import { ROOMS_INFO, smallImage } from "@/assets";
 import { useParams } from "react-router-dom";
 import { H3, Paragraph, TEXT_SIZES } from "@/components/Text";
 
@@ -42,7 +42,7 @@ export default function RoomDetailPage({ isPhone, language }) {
                         return (
                             <img
                                 key={i}
-                                src={img}
+                                src={smallImage(img)}
                                 onClick={() => setSelectedIndex(i)}
                                 className={`w-28 h-20 rounded-lg object-cover cursor-pointer transition
                                     ${
