@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Local agent notes and secrets. Do not commit.
+.claude/
+AGENTS.md
+CLAUDE.md
+github_token.txt
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
