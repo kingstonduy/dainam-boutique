@@ -15,7 +15,7 @@ const Footer = ({ language }) => {
         <div className="flex flex-col bg-[#014b3fff] text-white items-center justify-center px-3">
             {/* HOTEL IMAGE */}
             <img
-                src="https://lh3.googleusercontent.com/f0wZtOV2SufVWCruCeZe2FellQ4xF8lY0TgzGmOpgitjcczcL0qj1OLeAgNKwhKJd9dOZlrdGmrhoidos_1wMkl4GAWhsFqVmw=rw-v1-w9001"
+                src="https://lh3.googleusercontent.com/f0wZtOV2SufVWCruCeZe2FellQ4xF8lY0TgzGmOpgitjcczcL0qj1OLeAgNKwhKJd9dOZlrdGmrhoidos_1wMkl4GAWhsFqVmw=rw-v1-w720"
                 alt="Hotel Front"
                 className="w-[240px] h-[240px] object-cover rounded-xl mb-8"
                 loading="lazy"

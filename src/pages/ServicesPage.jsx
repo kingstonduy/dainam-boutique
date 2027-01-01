@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { IMAGE_LINKS } from "@/assets";
 
 import {
@@ -71,41 +71,10 @@ const useAreas = ({ language }) =>
         }));
     }, [language]);
 
-/* ---------------------------
-   MEMOIZED IMAGE COMPONENT
---------------------------- */
-const AreaImage = React.memo(function AreaImage({ img, onClick }) {
-    return (
-        <img
-            src={img}
-            loading="lazy"
-            className="w-full h-80 md:h-96 lg:h-[500px] object-cover rounded-xl cursor-zoom-in "
-            draggable={false}
-            onClick={onClick}
-        />
-    );
-});
-
-/* ---------------------------
-   PRELOAD + DECODE (BEST SPEED)
---------------------------- */
-
-// Memory cache so decode() runs only once per image
-const imageDecodeCache = new Map();
-
-const preloadAndDecodeImages = async (urls) => {
-    for (const url of urls) {
-        if (imageDecodeCache.has(url)) continue;
-
-        const img = new Image();
-        img.src = url;
-
-        try {
-            await img.decode(); // 🔥 pre-decode for instant display
-            imageDecodeCache.set(url, true);
-        } catch (_) {}
-    }
-};
+function slideDistance(index, current, count) {
+    const delta = Math.abs(index - current);
+    return Math.min(delta, count - delta);
+}
 
 /* ---------------------------
    MAIN PAGE
@@ -114,15 +83,20 @@ const preloadAndDecodeImages = async (urls) => {
 export default function AreasPage({ language }) {
     const AREAS = useAreas({ language });
     const [selected, setSelected] = useState(AREAS[0]);
+    const [carouselApi, setCarouselApi] = useState(null);
+    const [slide, setSlide] = useState(0);
 
     useEffect(() => {
         setSelected(AREAS[0]);
     }, [language]);
 
-    /* ⭐ PRELOAD + PRE-DECODE IMAGES (major performance boost) */
     useEffect(() => {
-        preloadAndDecodeImages(selected.images);
-    }, [selected]);
+        if (!carouselApi) return;
+        const onSelect = () => setSlide(carouselApi.selectedScrollSnap());
+        onSelect();
+        carouselApi.on("select", onSelect);
+        return () => carouselApi.off("select", onSelect);
+    }, [carouselApi]);
 
     return (
         <section className="min-h-screen bg-gradient-to-b from-[#faf6f5] to-[#f4efee] py-16 md:py-24 px-6">
@@ -137,7 +111,10 @@ export default function AreasPage({ language }) {
                     {AREAS.map((area) => (
                         <button
                             key={area.key}
-                            onClick={() => setSelected(area)}
+                            onClick={() => {
+                                setSelected(area);
+                                setSlide(0);
+                            }}
                             className={cn(
                                 "px-6 py-3 hover:cursor-pointer rounded-full text-sm font-medium border-2 transition-all duration-300 hover:scale-105",
                                 selected.key === area.key
@@ -168,11 +145,20 @@ export default function AreasPage({ language }) {
                             autoplay
                             autoplayInterval={3500}
                             opts={{ loop: true }}
+                            setApi={setCarouselApi}
                         >
                             <CarouselContent>
                                 {selected.images.map((img, i) => (
                                     <CarouselItem key={i}>
-                                        <PopUpImage img={img}></PopUpImage>
+                                        {slideDistance(
+                                            i,
+                                            slide,
+                                            selected.images.length
+                                        ) <= 1 ? (
+                                            <PopUpImage img={img}></PopUpImage>
+                                        ) : (
+                                            <div className="w-full h-80 md:h-96 lg:h-[500px] rounded-xl" />
+                                        )}
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
